@@ -12,11 +12,11 @@ const etat = { i: -1, reponses: [], resolu: false, carte: null, occupe: false, m
 
 /* Les Magouilles qu'on pioche, une par erreur, dans l'ordre. Textes = ceux imprimés sur les cartes. */
 const MAGOUILLES = [
-  { nom: 'le 49.3', src: 'v2/assets/mag_attaque_493.webp', alt: 'Magouille 49.3, carte Attaque.', effet: 'Tu t\'es trompé ? +10 pour toi quand même.' },
-  { nom: 'le Kompromat', src: 'v2/assets/mag_kompromat.webp', alt: 'Magouille Kompromat, carte Attaque.', effet: 'Tu détiens une information compromettante sur le joueur de ton choix : il perd 10.' },
-  { nom: 'la Corruption', src: 'v2/assets/mag_corruption.webp', alt: 'Magouille Corruption, carte Attaque.', effet: 'Le joueur de ton choix ne peut plus t\'attaquer jusqu\'à la fin de la manche.' },
-  { nom: 'l\'Immunité parlementaire', src: 'v2/assets/mag_parade_immunite.webp', alt: 'Magouille Immunité parlementaire, carte Parade.', effet: 'Quand une Magouille te vise : il ne se passe rien.' },
-  { nom: 'la Perquisition', src: 'v2/assets/mag_perquisition.webp', alt: 'Magouille Perquisition, carte Attaque.', effet: 'Prends une Magouille face cachée au joueur de ton choix.' },
+  { nom: 'le 49.3', src: 'v2/assets/mag_attaque_493.webp', alt: 'Magouille 49.3, carte Attaque.', effet: 'Tu t\'es trompé, mais le débat a assez duré : +10 pour toi quand même.' },
+  { nom: 'le Kompromat', src: 'v2/assets/mag_kompromat.webp', alt: 'Magouille Kompromat, carte Attaque.', effet: 'Tu détiens une information compromettante sur un adversaire de ton choix : il perd 10.' },
+  { nom: 'la Corruption', src: 'v2/assets/mag_corruption.webp', alt: 'Magouille Corruption, carte Attaque.', effet: 'Amitié tarifée : jusqu\'à la fin de la manche, un adversaire de ton choix ne t\'attaque plus.' },
+  { nom: 'l\'Immunité parlementaire', src: 'v2/assets/mag_parade_immunite.webp', alt: 'Magouille Immunité parlementaire, carte Parade.', effet: 'Tu verras ça après ton mandat : la Magouille qui te vise est sans effet.' },
+  { nom: 'la Perquisition', src: 'v2/assets/mag_perquisition.webp', alt: 'Magouille Perquisition, carte Attaque.', effet: 'Saisie préventive : prends une Magouille face cachée à un adversaire de ton choix.' },
 ];
 
 /* ---- piocher : la Magouille arrive dans la main, face visible ---- */
@@ -49,23 +49,24 @@ function placerMain(){
   });
 }
 
-function hl(t){ return t.replace(/\[\[(.+?)\]\]/g, '<span class="hl">$1</span>'); }
+function hl(t){ return t.replace(/ (M€|€|%|:|\?|!|;)/g, '\u00a0$1').replace(/\[\[(.+?)\]\]/g, '<span class="hl">$1</span>'); }
 function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
 function carteHTML(c, n){
   const mot = c.ko ? 'INTOX' : 'INFO';
   const chute = c.chute.trim().startsWith('«') ? esc(c.chute) : `<q>«</q>&nbsp;${esc(c.chute)}&nbsp;<q>»</q>`;
   return `<article class="carte" aria-label="Casserole ${n}">
-    <div class="ck"><span>Casserole</span><span>Cote ${esc(c.cote)}</span></div>
-    <div class="ville">${esc(c.ville)}</div>
-    <div class="filetr"></div>
-    <div class="fait">${hl(esc(c.fait))}</div>
-    <div class="milieu"><div class="arret"><span class="ligne"></span><span class="q">Info ou intox ?</span></div></div>
+    <div class="haut">
+      <div class="ville">${esc(c.ville)}</div>
+      <div class="filetr"></div>
+      <div class="fait">${hl(esc(c.fait))}</div>
+      <div class="milieu"><div class="arret"><span class="ligne"></span><span class="q">Info ou intox ?</span></div></div>
+    </div>
     <div class="bas">
       <div class="tamp-row"><div class="tampon ${c.ko ? 'ko' : 'ok'}"><span>${mot}</span></div></div>
       <div class="rev">${esc(c.revelation)}</div>
       <div class="chute">${chute}</div>
-      <div class="pied"><span>Registre des scellés, p.&nbsp;${c.page}</span><span>${EYE}</span></div>
+      <div class="pied"><span>Registre des scellés, p.&nbsp;${c.page}</span><span>Cote ${esc(c.cote)}</span></div>
     </div>
   </article>`;
 }
@@ -76,7 +77,7 @@ function ajuster(carte){
   const pied = carte.querySelector('.pied');
   /* offsetTop/offsetHeight : mise en page brute, insensible à la rotation 3D en cours */
   const deborde = () => {
-    const marge = parseFloat(getComputedStyle(carte).paddingBottom) || 0;
+    const marge = parseFloat(getComputedStyle(pied.parentElement).paddingBottom) || 0;   /* V4 : la marge basse est celle du bloc bleu nuit */
     return pied.offsetTop + pied.offsetHeight > carte.clientHeight - marge + 1;
   };
   if (deborde()) carte.classList.add('serre');

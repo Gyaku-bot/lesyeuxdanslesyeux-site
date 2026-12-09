@@ -10,7 +10,7 @@ const CARTES = window.CARTES_DATA || [];
 const wrap = document.getElementById('cartes');
 const etat = { reponses: [] };
 
-function hl(txt){ return txt.replace(/\[\[(.+?)\]\]/g, '<span class="hl">$1</span>'); }
+function hl(txt){ return txt.replace(/ (M€|€|%|:|\?|!|;)/g, '\u00a0$1').replace(/\[\[(.+?)\]\]/g, '<span class="hl">$1</span>'); }
 function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
 function tuile(c, i){
@@ -24,16 +24,17 @@ function tuile(c, i){
     <div class="num"><span>Casserole ${n} sur ${CARTES.length}</span><span>Cote ${esc(c.cote)}</span></div>
     <div class="scene">
       <article class="carte" aria-label="Casserole ${n}">
-        <div class="ck"><span>Casserole</span><span>Cote ${esc(c.cote)}</span></div>
-        <div class="ville">${esc(c.ville)}</div>
-        <div class="filetr"></div>
-        <div class="fait">${hl(esc(c.fait))}</div>
-        <div class="milieu"><div class="arret"><span class="ligne"></span><span class="q">Info ou intox ?</span></div></div>
+        <div class="haut">
+          <div class="ville">${esc(c.ville)}</div>
+          <div class="filetr"></div>
+          <div class="fait">${hl(esc(c.fait))}</div>
+          <div class="milieu"><div class="arret"><span class="ligne"></span><span class="q">Info ou intox ?</span></div></div>
+        </div>
         <div class="bas">
           <div class="tamp-row"><div class="tampon ${c.ko ? 'ko' : 'ok'}"><span>${mot}</span></div></div>
           <div class="rev">${esc(c.revelation)}</div>
           <div class="chute">${chute}</div>
-          <div class="pied"><span>Registre des scellés, p.&nbsp;${c.page}</span><span>${EYE}</span></div>
+          <div class="pied"><span>Registre des scellés, p.&nbsp;${c.page}</span><span>Cote ${esc(c.cote)}</span></div>
         </div>
       </article>
       <div class="vote">

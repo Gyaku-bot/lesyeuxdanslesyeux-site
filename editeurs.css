@@ -1,8 +1,10 @@
 /* LES YEUX DANS LES YEUX · dossier éditeur · V3 (21/09/2026)
    La garde = le dos des cartes en couverture. Le dossier = une fiche d'instruction : tampons, filets, sections courtes. */
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Archivo+Black&display=swap');
-:root{--papier:#FBFAF6;--encre:#0E1B33;--navy:#0E1B33;--rouge:#A8332B;--vert:#1B7A43;--gris:#5A6373;--creme:#F2EDE2;--filet:rgba(14,27,51,.18);
-  --mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'IBM Plex Sans Condensed','Arial Narrow',sans-serif;--anton:'Anton',Impact,sans-serif;--black:'Archivo Black',Impact,sans-serif;--pad:clamp(24px,5vw,72px);}
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Archivo+Black&display=swap');
+:root{--papier:#FFFBF4;--encre:#0A1C33;--navy:#0A1C33;--rouge:#A41112;--rouge2:#860D0E;--vert:#1C6A3E;--gris:#4F5B70;--creme:#FBDDBB;--filet:rgba(10,28,51,.2);--rouge-clair:#F0604F;
+  --mono:'Oswald','Arial Narrow',sans-serif;--sans:'IBM Plex Sans Condensed','Arial Narrow',sans-serif;--anton:'Anton',Impact,sans-serif;--black:'Archivo Black',Impact,sans-serif;--pad:clamp(24px,5vw,72px);
+  --coupe:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+  --coupe-s:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:var(--papier);color:var(--encre);font-family:var(--sans);font-size:clamp(16px,1.15vw,18px);line-height:1.42;}
@@ -11,10 +13,10 @@ b{font-weight:700;} a{color:inherit;} img{display:block;max-width:100%;}
 
 /* ---- la garde : sobre, centrée, une seule respiration ---- */
 .garde{padding:clamp(14px,2vh,20px) var(--pad) 0;color:var(--creme);background:var(--navy);}
-.garde-ligne{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1em;padding-bottom:.9em;border-bottom:1px solid rgba(242,237,226,.14);opacity:.7;}
+.garde-ligne{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1em;padding-bottom:.9em;border-bottom:1px solid rgba(251,221,187,.14);opacity:.7;}
 .garde-ligne .centre{text-align:center;}
 .garde-ligne .mail{text-align:right;text-decoration:none;}
-.garde-ligne .mail:hover,.retour:hover{opacity:1;color:#fff;}
+.garde-ligne .mail:hover,.retour:hover{opacity:1;color:var(--creme);}
 .retour{display:inline-flex;align-items:center;gap:.5em;text-decoration:none;}
 .retour svg{width:.9em;height:.9em;}
 .garde-corps{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(40px,6.5vh,72px) 0 clamp(44px,7vh,80px);}
@@ -25,7 +27,7 @@ b{font-weight:700;} a{color:inherit;} img{display:block;max-width:100%;}
 .garde .specs{margin-top:clamp(16px,2.2vh,24px);opacity:.5;}
 
 /* ---- le dossier : une fiche d'instruction ---- */
-.table{background:linear-gradient(180deg,var(--navy) 0,#0a1428 100%);padding:0 var(--pad) clamp(48px,7vh,88px);}
+.table{background:linear-gradient(180deg,var(--navy) 0,#061325 100%);padding:0 var(--pad) clamp(48px,7vh,88px);}
 .dossier{margin-top:-1px;}
 .dossier{max-width:1040px;margin:0 auto;background:var(--papier);border-radius:3px;padding:clamp(34px,4.5vw,64px) clamp(34px,4.5vw,64px) clamp(30px,4vw,56px);
   box-shadow:0 30px 80px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.3);}
@@ -47,7 +49,7 @@ b{font-weight:700;} a{color:inherit;} img{display:block;max-width:100%;}
 .raisons{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2em;}
 .raisons .art{display:flex;flex-direction:column;align-items:flex-start;gap:.55em;margin-bottom:.9em;font-family:var(--mono);font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1;}
 .raisons .art .num{color:var(--rouge);font-size:.6rem;white-space:nowrap;}
-.raisons .art .nom{background:var(--rouge);color:#fff;font-size:.66rem;padding:.6em .8em .5em;border-radius:.2em;white-space:nowrap;}
+.raisons .art .nom{background:var(--rouge);color:var(--creme);font-size:.66rem;padding:.6em .8em .5em;border-radius:.2em;white-space:nowrap;}
 .raisons h3{font-weight:700;text-transform:uppercase;line-height:1.1;font-size:1rem;letter-spacing:.01em;margin-bottom:.6em;white-space:nowrap;}
 .raisons p{font-size:.95rem;}
 .eventail{display:flex;justify-content:center;align-items:flex-end;padding:1.2em 0 1.6em;}
@@ -61,13 +63,33 @@ b{font-weight:700;} a{color:inherit;} img{display:block;max-width:100%;}
 .doc .t{font-weight:700;text-transform:uppercase;letter-spacing:.02em;}
 .doc .s{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75;}
 .demande{margin-top:1.2em;padding:1.3em 1.5em;background:var(--navy);color:var(--creme);border-radius:.35em;display:grid;grid-template-columns:1fr auto;gap:1.2em;align-items:center;}
-.demande .k{color:#e8776d;display:block;margin-bottom:.35em;}
+.demande .k{color:var(--rouge-clair);display:block;margin-bottom:.35em;}
 .demande p{font-size:.95rem;}
-.btn{display:inline-flex;align-items:center;padding:1em 1.4em .9em;background:var(--rouge);color:#fff;border-radius:.3em;text-decoration:none;font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .2s,transform .2s;}
-.btn:hover{background:#8f2a23;transform:translateY(-2px);}
+.btn{display:inline-flex;align-items:center;padding:1em 1.4em .9em;background:var(--rouge);color:var(--creme);border-radius:.3em;text-decoration:none;font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .2s,transform .2s;}
+.btn:hover{background:var(--rouge2);transform:translateY(-2px);}
 .contact .qui{margin-bottom:.4em;}
 .grand-mail{font-weight:700;text-transform:uppercase;line-height:1;font-size:clamp(11px,1.1vw,16px);letter-spacing:.04em;text-decoration:none;border-bottom:2px solid var(--rouge);padding-bottom:.15em;}
-footer{background:#0a1428;color:var(--creme);padding:1.3em var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5em 2em;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;}
+footer{background:#061325;color:var(--creme);padding:1.3em var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5em 2em;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;}
 @media (max-width:900px){.bloc{grid-template-columns:1fr;gap:1em;} .raisons{grid-template-columns:1fr;} .eventail .c{width:34%;} .demande{grid-template-columns:1fr;} .garde-ligne{grid-template-columns:1fr;text-align:center;} .garde-ligne .mail{text-align:center;}}
 
 body.sans-garde .garde{display:none;}
+
+
+/* ===== NOUVELLE DA DU JEU (09/12/2026) : mêmes codes que l'accueil et les cartes V4 ===== */
+.kick{font-weight:500;font-size:.74rem;letter-spacing:.2em;}
+.garde .planque{mix-blend-mode:lighten;width:clamp(200px,18vw,280px);margin-bottom:clamp(4px,1vh,10px);}
+.garde h1{font-style:italic;letter-spacing:.01em;font-size:clamp(40px,4.4vw,68px);}
+.dossier{border-radius:0;}
+.corps h2{font-family:var(--anton);font-weight:400;font-style:italic;letter-spacing:.01em;font-size:clamp(28px,2.6vw,40px);}
+.fiche dt{font-weight:500;font-size:.74rem;letter-spacing:.2em;}
+.raisons .art{font-weight:600;}
+.raisons .art .num{font-size:.68rem;}
+.raisons .art .nom{border-radius:0;clip-path:var(--coupe-s);font-size:.74rem;color:var(--creme);padding:.55em 1em .5em;}
+.raisons h3{font-family:var(--mono);font-weight:600;letter-spacing:.04em;font-size:1.08rem;}
+.eventail .c img{border-radius:10px;}
+.doc{border-radius:0;border-width:2px;}
+.doc .s{font-size:.7rem;font-weight:500;letter-spacing:.14em;}
+.demande{border-radius:0;clip-path:var(--coupe);}
+.btn{border-radius:0;clip-path:var(--coupe-s);font-size:.8rem;font-weight:600;letter-spacing:.16em;color:var(--creme);}
+.grand-mail{font-family:var(--mono);font-weight:600;}
+footer{font-size:.66rem;font-weight:500;letter-spacing:.16em;}
