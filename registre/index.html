@@ -8,18 +8,19 @@
 <title>Registre des scellés · Les yeux dans les yeux</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="scelle.webp" type="image/webp">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{--nuit:#0A1C33;--nuit2:#11284A;--rouge:#A41112;--creme:#FBDDBB;--vert:#1C6A3E;--coupe:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html{background:var(--nuit);}
-  body{min-height:100dvh;background:var(--nuit);color:var(--creme);font-family:'IBM Plex Sans Condensed',sans-serif;font-size:17px;line-height:1.45;
+  html{background:var(--nuit);overflow-x:hidden;}   /* rien ne déborde sur les côtés : les moitiés du scellé qui sortent de l'écran ne décalent plus la page */
+  body{overflow-x:hidden;overflow-x:clip;min-height:100dvh;background:var(--nuit);color:var(--creme);font-family:'IBM Plex Sans Condensed',sans-serif;font-size:17px;line-height:1.45;
        display:flex;flex-direction:column;align-items:center;padding:max(22px,env(safe-area-inset-top)) 20px 28px;}
   main{width:100%;max-width:460px;flex:1;display:flex;flex-direction:column;}
-  .marque{font-family:'Oswald',sans-serif;font-weight:500;font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.7;text-align:center;}
-  h1{font-family:'Anton',sans-serif;font-style:italic;font-weight:400;text-transform:uppercase;font-size:clamp(38px,11.5vw,54px);line-height:.98;text-align:center;margin:14px 0 6px;transform:skewX(-8deg);}
+  .marque{font-family:'Oswald',sans-serif;font-weight:500;font-size:11px;letter-spacing:3px;text-indent:3px;text-transform:uppercase;opacity:.7;text-align:center;}
+  h1{font-family:'Anton',sans-serif;font-style:italic;font-weight:400;text-transform:uppercase;font-size:min(9.9vw,50px);line-height:1;white-space:nowrap;text-align:center;margin:12px -8px 8px;transform:skewX(-8deg);}
   .acc{text-align:center;font-size:16px;opacity:.85;margin-bottom:26px;}
-  .bandeau{background:var(--rouge);clip-path:var(--coupe);padding:9px 14px;font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;text-align:center;}
+  .bandeau{background:var(--rouge);clip-path:var(--coupe);padding:9px 14px;font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:2.4px;text-indent:2.4px;text-transform:uppercase;text-align:center;}
   form{background:var(--nuit2);padding:20px 18px 18px;margin-top:-1px;}
   label{display:block;font-size:15px;opacity:.85;margin-bottom:10px;text-align:center;}
   input{width:100%;background:var(--creme);color:var(--nuit);border:0;border-radius:0;clip-path:var(--coupe);font-family:'Anton',sans-serif;font-size:34px;letter-spacing:3px;text-align:center;text-transform:uppercase;padding:12px 8px 10px;outline:none;-webkit-appearance:none;}
@@ -31,23 +32,30 @@
   .aide{margin-top:18px;font-size:14px;opacity:.6;text-align:center;}
   /* ---- le scellé */
   #scelle{display:none;flex:1;flex-direction:column;}
-  .ruban{position:relative;height:74px;margin:6px 0 18px;}
-  .ruban span{position:absolute;top:0;height:74px;width:50%;background:var(--creme);color:var(--rouge);font-family:'Anton',sans-serif;font-size:30px;letter-spacing:5px;line-height:74px;overflow:hidden;white-space:nowrap;}
-  .ruban .g{left:0;text-align:right;clip-path:polygon(10px 0,100% 0,calc(100% - 9px) 26%,100% 48%,calc(100% - 12px) 70%,100% 100%,10px 100%,0 calc(100% - 10px),0 10px);}
-  .ruban .d{right:0;text-align:left;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,-12px 70%,0 48%,-9px 26%);}
-  .ouvert .ruban .g{animation:cg .7s .35s cubic-bezier(.5,0,.3,1) forwards;}
-  .ouvert .ruban .d{animation:cd .7s .35s cubic-bezier(.5,0,.3,1) forwards;}
-  .ouvert .ruban{animation:secousse .3s linear;}
-  @keyframes secousse{25%{transform:translateX(-5px) rotate(-1deg)}50%{transform:translateX(5px) rotate(1deg)}75%{transform:translateX(-3px)}}
-  @keyframes cg{to{transform:translate(-64%,18px) rotate(-13deg);opacity:0}}
-  @keyframes cd{to{transform:translate(64%,-12px) rotate(11deg);opacity:0}}
-  .dossier{opacity:0;margin-top:-92px;}
-  .ouvert .dossier{animation:monte .45s .85s ease-out forwards;}
+  /* Image du scellé (10/12/2026) : UNE image, deux calques pleine largeur coupés par la même ligne brisée. Visible dès l'accueil, elle se déchire à la validation. */
+  .ruban{position:relative;aspect-ratio:1120/481;margin:4px -20px 14px;}
+  .ruban span{position:absolute;inset:0;background:url(scelle.webp) center/100% 100% no-repeat;}
+  .ruban span::after{content:'SCELLÉ';position:absolute;left:0;right:0;top:50.4%;transform:translateY(-50%);text-align:center;padding-left:.34em;
+       font-family:'Anton',sans-serif;font-size:min(7.2vw,34px);letter-spacing:.34em;line-height:1;color:var(--rouge);opacity:.9;}
+  .ruban .g{z-index:1;}   /* au repos le calque gauche est entier et couvre la couture : la déchirure n'apparaît qu'à l'ouverture */
+  main.ouvert .ruban .g{clip-path:polygon(0 0,50.6% 0,49.2% 14%,51.4% 27%,49% 41%,51.2% 50%,48.8% 61%,51% 74%,49.4% 87%,50.6% 100%,0 100%);}
+  .ruban .d{clip-path:polygon(100% 0,50.6% 0,49.2% 14%,51.4% 27%,49% 41%,51.2% 50%,48.8% 61%,51% 74%,49.4% 87%,50.6% 100%,100% 100%);}
+  @media (min-width:520px){.ruban{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}}
+  /* Animation LÉGÈRE (10/12/2026, « ça rame ») : un seul geste, deux calques qui glissent, rien d'autre ne bouge pendant ce temps.
+     Uniquement transform et opacity (pas de hauteur animée, pas de mode de fusion). La place de l'image est rendue d'un coup à la fin (classe « vide »). */
+  .ruban span{will-change:transform,opacity;}
+  main.ouvert .ruban .g{animation:cg .5s forwards;}
+  main.ouvert .ruban .d{animation:cd .5s forwards;}
+  @keyframes cg{0%{transform:none;animation-timing-function:ease-out}24%{transform:translateX(-8px);animation-timing-function:cubic-bezier(.5,0,.75,.4)}100%{transform:translateX(-62%) rotate(-5deg);opacity:0}}
+  @keyframes cd{0%{transform:none;animation-timing-function:ease-out}24%{transform:translateX(8px);animation-timing-function:cubic-bezier(.5,0,.75,.4)}100%{transform:translateX(62%) rotate(5deg);opacity:0}}
+  main.vide .ruban{display:none;}
+  .dossier{opacity:0;}
+  main.vide .dossier{animation:monte .3s ease-out forwards;}
   @keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .cote{font-family:'Oswald',sans-serif;font-weight:500;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;opacity:.7;text-align:center;}
-  .tampon{display:block;width:max-content;margin:16px auto 14px;padding:6px 22px 4px;border:4px solid currentColor;font-family:'Anton',sans-serif;font-size:58px;letter-spacing:4px;line-height:1.05;transform:rotate(-7deg) scale(3);opacity:0;}
+  .cote{font-family:'Oswald',sans-serif;font-weight:500;font-size:12px;letter-spacing:2.4px;text-indent:2.4px;text-transform:uppercase;opacity:.7;text-align:center;}
+  .tampon{display:block;width:max-content;margin:16px auto 14px;padding:6px 22px 4px 26px;border:4px solid currentColor;font-family:'Anton',sans-serif;font-size:58px;letter-spacing:4px;line-height:1.05;transform:rotate(-7deg) scale(3);opacity:0;}
   .tampon.info{color:#4FC383;} .tampon.intox{color:#FF5A4D;}
-  .ouvert .tampon{animation:frappe .28s 1.25s cubic-bezier(.2,.9,.3,1.3) forwards;}
+  main.vide .tampon{animation:frappe .22s .3s cubic-bezier(.2,.9,.3,1.3) forwards;}
   @keyframes frappe{from{opacity:0;transform:rotate(-7deg) scale(3)}to{opacity:1;transform:rotate(-7deg) scale(1)}}
   h2{font-family:'Anton',sans-serif;font-style:italic;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1.05;text-align:center;margin:4px 0 18px;}
   .fiche{background:var(--creme);color:var(--nuit);clip-path:var(--coupe);padding:18px 18px 16px;}
@@ -56,19 +64,20 @@
   .l a{display:inline-block;margin-top:8px;color:var(--nuit);font-weight:600;}
   /* ---- notice et pied */
   details{margin-top:30px;border-top:1px solid rgba(251,221,187,.25);padding-top:14px;}
-  summary{font-family:'Oswald',sans-serif;font-weight:500;font-size:13px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;list-style:none;text-align:center;}
+  summary{font-family:'Oswald',sans-serif;font-weight:500;font-size:13px;letter-spacing:2px;text-indent:2px;text-transform:uppercase;cursor:pointer;list-style:none;text-align:center;}
   summary::-webkit-details-marker{display:none;}
   .notice{font-size:15.5px;opacity:.92;margin-top:14px;}
   .notice p{margin-bottom:12px;} .notice ul{margin:0 0 12px 20px;} .notice li{margin-bottom:4px;}
   footer{margin-top:26px;font-size:12.5px;opacity:.5;text-align:center;}
   footer a{color:inherit;}
-  @media (prefers-reduced-motion:reduce){.ouvert .ruban,.ouvert .ruban span{animation-duration:.01s;animation-delay:0s}.ouvert .dossier,.ouvert .tampon{animation-duration:.01s;animation-delay:.05s}}
+  @media (prefers-reduced-motion:reduce){main.ouvert .ruban span{animation-duration:.01s}main.vide .dossier,main.vide .tampon{animation-duration:.01s;animation-delay:.05s}}
 </style>
 </head>
 <body>
 <main>
   <div class="marque">Les yeux dans les yeux</div>
-  <h1>Registre<br>des scellés</h1>
+  <h1>Registre des scellés</h1>
+  <div class="ruban" id="ruban" aria-hidden="true"><span class="g"></span><span class="d"></span></div>
 
   <section id="accueil">
     <p class="acc">Info ou intox ? La preuve est sous scellé.</p>
@@ -84,7 +93,6 @@
 
   <section id="scelle" aria-live="polite">
     <div class="cote" id="s-cote"></div>
-    <div class="ruban" aria-hidden="true"><span class="g">SCE</span><span class="d">LLÉ</span></div>
     <div class="dossier">
       <div class="tampon" id="s-verdict"></div>
       <h2 id="s-titre"></h2>
@@ -129,24 +137,29 @@
 <script>
 (function(){
   var champ=document.getElementById('cote'), go=document.getElementById('go'), err=document.getElementById('err'),
-      accueil=document.getElementById('accueil'), scelle=document.getElementById('scelle');
+      accueil=document.getElementById('accueil'), scelle=document.getElementById('scelle'), page=document.querySelector('main');
   function brut(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,'');}
-  function formate(b){var l=b.slice(0,2).replace(/[^A-Z]/g,''), c=b.slice(l.length).replace(/[^0-9]/g,'').slice(0,4);
+  var LOTS={"01": "DA", "02": "FE", "03": "DE", "04": "EF", "05": "AP", "06": "VP", "07": "EL", "08": "DP", "09": "CE", "10": "OA", "11": "AE"};   /* numéro de lot → lettres : « 0102 » suffit, les lettres se posent toutes seules */
+  function formate(b){
+    if(/^\d/.test(b)){var n=b.replace(/[^0-9]/g,'').slice(0,4); if(n.length<2){return n;} if(!LOTS[n.slice(0,2)]){return n.slice(0,2);} b=LOTS[n.slice(0,2)]+n;}
+    var l=b.slice(0,2).replace(/[^A-Z]/g,''), c=b.slice(l.length).replace(/[^0-9]/g,'').slice(0,4);
     var s=l; if(l.length===2&&c.length){s+='-'+c.slice(0,2); if(c.length>2){s+='/'+c.slice(2);}} return s;}
   function complet(){return /^[A-Z]{2}-\d\d\/\d\d$/.test(champ.value);}
-  champ.addEventListener('input',function(){champ.value=formate(brut(champ.value)); go.disabled=!complet(); err.textContent='';});
-  function ligne(lab,txt,lien){var d=document.createElement('div'); d.className='l'; var s=document.createElement('span'); s.className='lab'; s.textContent=lab;
+  champ.addEventListener('input',function(){champ.value=formate(brut(champ.value)); go.disabled=!complet(); err.textContent=/^\d\d$/.test(champ.value)?'Lot inconnu au Registre. Vérifiez le bas de la carte.':'';});
+  function ligne(lab,txt,lien,piece){var d=document.createElement('div'); d.className='l'; var s=document.createElement('span'); s.className='lab'; s.textContent=lab;
     var t=document.createElement('span'); t.textContent=txt; d.appendChild(s); d.appendChild(t);
-    if(lien){var a=document.createElement('a'); a.href=lien; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Voir le document'; d.appendChild(document.createElement('br')); d.appendChild(a);}
+    if(lien){var a=document.createElement('a'); a.href=lien; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=piece?'Voir le document':'En savoir plus'; d.appendChild(document.createElement('br')); d.appendChild(a);}
     return d;}
+  var fin; function vide(){clearTimeout(fin); if(page.classList.contains('ouvert')){page.classList.add('vide');}}
+  document.querySelector('.ruban .d').addEventListener('animationend',vide);
   function montre(d){
     document.getElementById('s-cote').textContent='Cote '+d.cote+' · '+d.lot;
     var v=document.getElementById('s-verdict'); v.textContent=d.verdict; v.className='tampon '+(d.verdict==='INTOX'?'intox':'info');
     document.getElementById('s-titre').textContent=d.titre;
     var f=document.getElementById('s-fiche'); f.textContent='';
     if(d.deforme){f.appendChild(ligne('Déformé',d.deforme));}
-    f.appendChild(ligne('Établi',d.etabli)); f.appendChild(ligne('Source',d.source,d.lien));
-    accueil.style.display='none'; scelle.style.display='flex'; scelle.classList.remove('ouvert'); void scelle.offsetWidth; scelle.classList.add('ouvert');
+    f.appendChild(ligne('Établi',d.etabli)); f.appendChild(ligne('Source',d.source,d.lien,d.piece));
+    accueil.style.display='none'; scelle.style.display='flex'; page.classList.remove('ouvert','vide'); void page.offsetWidth; page.classList.add('ouvert'); clearTimeout(fin); fin=setTimeout(vide,650);
     window.scrollTo(0,0);
   }
   function ouvre(){
@@ -159,7 +172,7 @@
     }).then(function(){go.textContent='Briser le scellé'; go.disabled=!complet();});
   }
   document.getElementById('f').addEventListener('submit',function(e){e.preventDefault(); ouvre();});
-  document.getElementById('autre').addEventListener('click',function(){scelle.style.display='none'; scelle.classList.remove('ouvert'); accueil.style.display=''; champ.value=''; go.disabled=true; champ.focus();});
+  document.getElementById('autre').addEventListener('click',function(){scelle.style.display='none'; clearTimeout(fin); page.classList.remove('ouvert','vide'); accueil.style.display=''; champ.value=''; go.disabled=true; champ.focus();});
 })();
 </script>
 </body>

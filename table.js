@@ -8,6 +8,9 @@ const $ = id => document.getElementById(id);
 const slot = $('slot'), verdict = $('verdict'), suite = $('suite'), compteur = $('compteur');
 const buls = { 0: $('bul-info'), 1: $('bul-intox') };
 const params = new URLSearchParams(location.search);
+/* format étroit (10/12/2026) : même page que le bureau, en une colonne ; on ramène la carte ou le bilan à l'écran quand on change d'étape */
+const ETROIT = () => window.matchMedia('(max-width:899px)').matches;
+function ramener(id){ if (ETROIT()) $(id).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 const etat = { i: -1, reponses: [], resolu: false, carte: null, occupe: false, main: 0, score: 0 };
 
 /* Les Magouilles qu'on pioche, une par erreur, dans l'ordre. Textes = ceux imprimés sur les cartes. */
@@ -35,7 +38,7 @@ function piocher(){
   requestAnimationFrame(() => requestAnimationFrame(() => fig.classList.remove('arrive')));
   const n = etat.main;
   $('main-etiq').textContent = `Votre main · ${n === 1 ? 'Une Magouille' : n + ' Magouilles'}`;
-  $('main-legende').textContent = `${m.nom.charAt(0).toUpperCase() + m.nom.slice(1)} : ${m.effet} À jouer à la phase Magouilles. Survolez pour lire la carte.`;
+  $('main-legende').textContent = `${m.nom.charAt(0).toUpperCase() + m.nom.slice(1)} : ${m.effet} À jouer à la phase Magouilles. ${ETROIT() ? 'Touchez la carte pour la lire.' : 'Survolez pour lire la carte.'}`;
   return m;
 }
 /* l'éventail se resserre à mesure : la main garde la même largeur, quelle que soit la taille */
@@ -172,6 +175,7 @@ function suivante(){
   if (etat.i + 1 >= CARTES.length){ etat.occupe = false; return bilan(); }
   slot.classList.add('sort');
   body.classList.remove('resolu');
+  ramener('jeu');
   setTimeout(() => { distribuer(); etat.occupe = false; }, 380);
 }
 
@@ -195,6 +199,7 @@ function bilan(){
     : `Il vous manque ${manque} points pour être candidat au grand oral.`;
   $('phrase').innerHTML = `<span>${oral}</span><span>${ph[fautes]}</span>`;
   $('bilan').setAttribute('aria-hidden', 'false');
+  if (!params.has('etat')) ramener('table');
 }
 
 /* ---- commandes ---- */

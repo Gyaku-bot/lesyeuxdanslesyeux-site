@@ -93,3 +93,6 @@ body.sans-garde .garde{display:none;}
 .btn{border-radius:0;clip-path:var(--coupe-s);font-size:.8rem;font-weight:600;letter-spacing:.16em;color:var(--creme);}
 .grand-mail{font-family:var(--mono);font-weight:600;}
 footer{font-size:.66rem;font-weight:500;letter-spacing:.16em;}
+
+/* format étroit (10/12/2026) : le titre se coupe en deux lignes équilibrées, plus de mot seul à la ligne */
+@media (max-width:899px){h1{text-wrap:balance;}}
